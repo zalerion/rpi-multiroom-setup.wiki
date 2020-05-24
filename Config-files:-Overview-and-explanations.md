@@ -1,0 +1,62 @@
+If you would like to personalize your setup further you can simply adapt the config files:
+
+## MPD
+
+/etc/mpd.conf
+
+This is the standard config file for MPD. It will be used if you selected a single MPD server.
+
+/etc/mpdX.conf 
+
+X will be numbered 0,1,2,3....
+
+Those will be used for multiple mpd servers. The X corresponds to the numbering presented in the setup. Also the port where to find the server and any individual file. 
+E.g. mpd4.conf will be configured to port 6604, will have statefile state4, will stream to /tmp/fifo4...
+
+The name entered at setup will be displayed as output name within the server.
+
+
+## SNAPSERVER
+
+/etc/snapserver.conf
+
+Here all the MPD servers /tmp/fifo will be read to be put into a multiroom stream.
+
+Stream names are taken from the setup, equal to the names of the MPDs output streaming there.
+
+If bluetooth was selected, a BluetoothStream is configured.
+
+All streams are configured to 44100:16:2. This is done due to my experience that this setup will cause the fewest problems.
+
+Known problems: Hifiberry miniAMP might cause problems. 
+
+
+
+## ALSA
+/etc/asound.conf
+
+Different soundcards, used to separate snapclients and bluetooths streams.
+
+Bluetooth comes in via !default, gets routed to a conversion and is then fed to the snapserver.
+Snapclient gets an own card, routed to the output.
+
+If you want to use a different card (Hifiberry, JustBoom,...), configurate that card and plug snapclient there.
+
+
+## AUTOSTART
+/etc/rc.local
+
+this is configured to call the following:
+
+/etc/autostart.sh -> starts:
+snapclient -s snapclient & #-># snapclient that feeds to the soundcard (-s) with the name snapclient, continue with next calls (&)
+
+sudo mpd mpd0.conf
+
+...
+
+sudo mpd mpdX.conf #-># starts mpd servers with different configurations
+
+and
+
+/etc/automount.sh -> just mounts the defined path, if made permanent while setup. Empty otherwise.
