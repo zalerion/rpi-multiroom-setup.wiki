@@ -26,9 +26,9 @@ Stream names are taken from the setup, equal to the names of the MPDs output str
 
 If bluetooth was selected, a BluetoothStream is configured.
 
-All streams default to 44100:16:2. This is done due to my experience that this setup will cause the fewest problems.
+All streams defaulted to 44100:16:2. This was done due to my experience that this setup will cause the fewest problems.
+By now the default is 48000 because problems seem to be gone. If you experience dropouts, specifically only on the Pi zero whilst Pi3/4 work fine, changing to 44100 might solve your problem.
 
-Known problems: Hifiberry miniAMP on Pi zero might cause problems with different samplerates.
 
 
 
