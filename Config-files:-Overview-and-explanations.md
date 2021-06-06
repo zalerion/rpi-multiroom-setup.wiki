@@ -6,7 +6,7 @@ The dsp plugin will be configured directly into the alsa config file. (/etc/asou
 
 Configuration is done in the eq file: (/etc/ladspa/eq.txt)
 
-Further plugins can be hosted there (convenient) or in the asound.conf file.
+Further plugins can be hosted there (convenient) or in the asound.conf file (adapt file and routing. Check alsa ladspa documentation for parameters).
 
 For more information please refer to the creators site. Especially for the dsp itself the manual will be very helpful as the quickinfo will not give any useful results.
 
