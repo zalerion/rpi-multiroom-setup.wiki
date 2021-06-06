@@ -1,6 +1,6 @@
 If you would like to personalize your setup further you can simply adapt the config files:
 
-##LADSPA EQ and DSP
+## LADSPA EQ and DSP
 
 The dsp plugin will be configured directly into the alsa config file. (/etc/asound.conf).
 Configuration is done in the eq file: (/etc/ladspa/eq.txt)
