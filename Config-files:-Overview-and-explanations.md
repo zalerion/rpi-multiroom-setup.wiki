@@ -1,5 +1,13 @@
 If you would like to personalize your setup further you can simply adapt the config files:
 
+##LADSPA EQ and DSP
+
+The dsp plugin will be configured directly into the alsa config file. (/etc/asound.conf).
+Configuration is done in the eq file: (/etc/ladspa/eq.txt)
+Further plugins can be hosted there (convenient) or in the asound.conf file.
+For more information please refer to the creators site. Especially for the dsp itself the manual will be very helpful as the quickinfo will not give any useful results.
+For quick information use  analyseplugin /usr/lib/ladspa/"plugin-name.so". In general you will get: input and output channels (important for matching your channels when e.g. there are two in one out) and possible parameters including their range and defaults.
+
 ## MPD
 
 /etc/mpd.conf
