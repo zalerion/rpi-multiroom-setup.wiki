@@ -54,6 +54,8 @@ Snapclient gets an own card, routed to the output.
 
 If you want to use a different card (Hifiberry, JustBoom,...), configurate that card and plug snapclient there.
 
+for more than 8 Loopbacks: 
+echo "options snd-aloop enable=1,1,... index=0,1,..." > /etc/modprobe.d/alsa-loopback.conf
 
 ## AUTOSTART
 /etc/rc.local
